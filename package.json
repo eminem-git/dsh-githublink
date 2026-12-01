@@ -1,0 +1,40 @@
+{
+  "name": "dsh-github-studio",
+  "version": "1.1.0",
+  "private": true,
+  "description": "GitHub Studio for DeepSeek Harness: a sidebar panel for GitHub login, repository management, publishing a folder as a new GitHub repository, version commits, git push, open-source discovery and code review.  ·  DSH 侧边栏 GitHub 工作台：登录 GitHub、管理仓库、把本地文件夹发布成新仓库、提交版本、推送代码、浏览开源项目、审查代码。",
+  "type": "module",
+  "engines": {
+    "node": "^22.19.0 || >=24.0.0"
+  },
+  "main": "lib/index.js",
+  "exports": {
+    ".": {
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "default": "./lib/client.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-renderer"
+      ],
+      "platform": "web"
+    }
+  },
+  "keywords": [
+    "dsh-plugin",
+    "dsh",
+    "deepseek-harness",
+    "github",
+    "git",
+    "code-review"
+  ],
+  "license": "MIT"
+}

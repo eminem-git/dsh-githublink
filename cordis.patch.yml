@@ -1,0 +1,9 @@
+# dsh-github-studio bundle patch: inserts the GitHub Studio row into the profile
+# roster. The row is a bare plugin addressed by package name: the Node half
+# (exports ".") runs in the host process — GitHub REST calls, git subprocesses
+# and the /api/github-studio routes — and the `dsh.client` declaration in
+# package.json makes the browser half (exports "./client") load in the Web GUI,
+# where it registers the sidebar entry and the main panel it opens.
+- insert:
+    - id: github-studio
+      name: 'dsh-github-studio'
